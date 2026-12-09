@@ -1,0 +1,19 @@
+name: VinoVicino
+options:
+  bundleIdPrefix: com.uzz1311
+  deploymentTarget:
+    iOS: "27.0"
+targets:
+  VinoVicino:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: VinoVicino
+        UILaunchScreen: {}
+        NSLocationWhenInUseUsageDescription: "VinoVicino usa la tua posizione e la bussola per puntare verso il punto vendita di alcolici aperto più vicino."
+        UIRequiredDeviceCapabilities:
+          - magnetometer
+          - gps
