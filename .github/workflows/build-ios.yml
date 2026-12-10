@@ -11,13 +11,15 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Prepara Icona App 1024x1024
         run: |
           mkdir -p Assets.xcassets/AppIcon.appiconset
           if [ -f "icon-source.jpg" ]; then
             sips -s format png -z 1024 1024 icon-source.jpg --out Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          else
+            echo "icon-source.jpg non trovato, salto la generazione icona"
           fi
 
       - name: Installa XcodeGen
@@ -28,6 +30,7 @@ jobs:
 
       - name: Compila IPA
         run: |
+          set -o pipefail
           xcodebuild -project VinoVicino.xcodeproj \
             -scheme VinoVicino \
             -sdk iphoneos \
